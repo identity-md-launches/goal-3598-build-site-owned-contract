@@ -1,0 +1,21 @@
+[profile.default]
+src = "src"
+test = "test"
+libs = ["lib"]
+# Disposable build products stay in the task's scratch area.
+out = "test/scratch/out"
+cache_path = "test/scratch/cache"
+solc = "0.8.26"
+auto_detect_solc = false
+offline = true
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+auto_detect_remappings = false
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/"
+]
+
+[profile.default.fuzz]
+runs = 256
