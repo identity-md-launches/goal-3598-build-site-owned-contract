@@ -37,6 +37,8 @@ The adapter authenticates the job result bytes. The website CID comes from the E
 2. Deploy `src/Changeme.sol:Changeme` once on Ethereum mainnet with no constructor arguments. Verify deployed runtime against the reviewed source and compiler settings and publish the ABI and address for the shell. Build the shell against that address, using a public RPC for reads.
 3. Check the deployed code, ERC-721 metadata, live IMD prices for both actions, and initial empty state. Confirm the ENS name uses a direct resolver and supported contenthash format, then verify the publisher's update order and the gateway's iframe behavior on the requester's round one.
 
+`foundry.toml` pins solc 0.8.26 with `offline = true` and auto-detection off, so the compiler must already be installed before the offline commands below can run (for example, `svm install 0.8.26` or one online `forge build`). Otherwise forge stops with "can't install missing solc 0.8.26 in offline mode".
+
 ```sh
 forge build --offline --sizes
 forge test --offline
